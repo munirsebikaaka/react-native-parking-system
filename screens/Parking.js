@@ -1,0 +1,86 @@
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import GlobalStyles from "../constants/GlobalStyles";
+import { useVehicleDetailsContext } from "../context/VehicleDetailsContext";
+
+const Parking = () => {
+  const { allVehicleData } = useVehicleDetailsContext();
+
+  return (
+    <View style={styles.container}>
+      {allVehicleData.length === 0 ? (
+        <View style={styles.defaultMsg}>
+          <Text style={styles.defaultText}>No Parked Vehicles Yet!</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={allVehicleData}
+          keyExtractor={(item) => item.lisencePlate}
+          renderItem={(dataItem) => {
+            return (
+              <View style={styles.listContainer}>
+                <View style={styles.listItem}>
+                  <Text style={styles.lisence}>
+                    {dataItem.item.lisencePlate}
+                  </Text>
+                  <Text style={styles.type}>{dataItem.item.vehicleType}</Text>
+                  <Text style={styles.slot}>
+                    Slot: {dataItem.item.slotNumber}
+                  </Text>
+                </View>
+              </View>
+            );
+          }}
+        />
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: GlobalStyles.colors.secondary,
+  },
+  listContainer: {
+    flex: 1,
+    paddingHorizontal: 10,
+  },
+  listItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "white",
+    padding: 20,
+    marginTop: 10,
+
+    borderRadius: 8,
+    width: "100%",
+  },
+  lisence: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: GlobalStyles.colors.textPrimary,
+  },
+  type: {
+    fontSize: 14,
+    color: GlobalStyles.colors.textSecondary,
+    fontWeight: "400",
+  },
+  slot: {
+    fontSize: 14,
+    color: GlobalStyles.colors.textSecondary,
+    fontWeight: "400",
+  },
+
+  defaultMsg: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  defaultText: {
+    fontSize: 24,
+    color: GlobalStyles.colors.danger,
+    fontWeight: "600",
+  },
+});
+export default Parking;
