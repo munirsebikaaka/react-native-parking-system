@@ -1,10 +1,13 @@
 import { StyleSheet, Text, View } from "react-native";
 import Input from "../ui/Input";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import GlobalStyles from "../constants/GlobalStyles";
 import { MaterialIcons } from "@expo/vector-icons";
 import Button from "../ui/Button";
 import { useVehicleDetailsContext } from "../context/VehicleDetailsContext";
+import { postVehicleData } from "../services/dataFetch";
+import ShowOccupiedSlots from "../ui/ShowOccupiedSlots";
+import Loader from "../ui/Loader";
 
 const AddVehicle = () => {
   const [inputValues, setInputValues] = useState({
@@ -14,7 +17,7 @@ const AddVehicle = () => {
   });
 
   const [errorMassage, setErrorMassege] = useState("");
-  const { allVehicleData, setAllVehicleData, setSlotsDetails, slotsDetails } =
+  const { setAllVehicleData, slotsDetails, isFetiching } =
     useVehicleDetailsContext();
 
   const occupiedSlots = slotsDetails?.filter(
@@ -29,21 +32,6 @@ const AddVehicle = () => {
       };
     });
   };
-
-  const updateSlotStatus = () => {
-    setSlotsDetails((slots) =>
-      slots.map((slot) => {
-        const isOccupied = allVehicleData.some(
-          (vehicle) => vehicle.slotNumber === slot.slotNumber,
-        );
-        return { ...slot, isSlotOccupied: isOccupied };
-      }),
-    );
-  };
-
-  useEffect(() => {
-    if (allVehicleData.length > 0) updateSlotStatus();
-  }, [allVehicleData]);
 
   const formSubmitHandler = () => {
     const isLisensePlateValid = inputValues.lisencePlate.trim().length >= 3;
@@ -82,6 +70,7 @@ const AddVehicle = () => {
     };
 
     setAllVehicleData((vehicleData) => [...vehicleData, vehicleDetails]);
+    postVehicleData(vehicleDetails);
 
     setInputValues((inputValues) => {
       return {
@@ -97,17 +86,11 @@ const AddVehicle = () => {
     <View style={styles.formContainer}>
       <View>
         <Text style={styles.head}>Occupied Slots</Text>
-        <View style={styles.occupiedSlots}>
-          {occupiedSlots.length === 0 ? (
-            <Text style={styles.defaultMsg}>No occupied slots yet!</Text>
-          ) : (
-            occupiedSlots.map((slot) => (
-              <Text style={styles.slotNumber} key={slot.slotNumber}>
-                {slot.slotNumber},
-              </Text>
-            ))
-          )}
-        </View>
+        {isFetiching ? (
+          <Loader size={"small"} color={GlobalStyles.colors.danger} />
+        ) : (
+          <ShowOccupiedSlots occupiedSlots={occupiedSlots} />
+        )}
       </View>
       <View>
         <Input
@@ -173,19 +156,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     paddingLeft: 10,
     paddingTop: 5,
-  },
-
-  occupiedSlots: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 8,
-  },
-  slotNumber: {
-    color: GlobalStyles.colors.danger,
-  },
-  defaultMsg: {
-    fontSize: 12,
-    color: GlobalStyles.colors.danger,
   },
 });
 

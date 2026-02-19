@@ -2,9 +2,11 @@ import { StyleSheet, Text, View } from "react-native";
 import { useVehicleDetailsContext } from "../context/VehicleDetailsContext";
 import { useEffect, useState } from "react";
 import GlobalStyles from "../constants/GlobalStyles";
+import Loader from "../ui/Loader";
 
 const Reports = () => {
-  const { allVehicleData, totalAmount } = useVehicleDetailsContext();
+  const { allVehicleData, totalAmount, isFetiching } =
+    useVehicleDetailsContext();
   const [filteredVehicles, setFilteredVehicles] = useState({
     allParkedVehicle: [],
     trucks: [],
@@ -61,20 +63,42 @@ const Reports = () => {
       <View style={styles.reportItem}>
         <Text style={styles.description}>Vehicles parked</Text>
         <Text style={styles.amount}>
-          {filteredVehicles.allParkedVehicle?.length}
+          {isFetiching ? (
+            <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+          ) : (
+            filteredVehicles.allParkedVehicle?.length
+          )}
         </Text>
       </View>
       <View style={styles.reportItem}>
         <Text style={styles.description}>Trucks </Text>
-        <Text style={styles.amount}>{filteredVehicles.trucks?.length}</Text>
+        <Text style={styles.amount}>
+          {isFetiching ? (
+            <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+          ) : (
+            filteredVehicles.trucks?.length
+          )}
+        </Text>
       </View>
       <View style={styles.reportItem}>
         <Text style={styles.description}>Cars </Text>
-        <Text style={styles.amount}>{filteredVehicles.cars?.length}</Text>
+        <Text style={styles.amount}>
+          {isFetiching ? (
+            <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+          ) : (
+            filteredVehicles.cars?.length
+          )}
+        </Text>
       </View>
       <View style={styles.reportItem}>
         <Text style={styles.description}>Bikes </Text>
-        <Text style={styles.amount}>{filteredVehicles.bikes?.length}</Text>
+        <Text style={styles.amount}>
+          {isFetiching ? (
+            <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+          ) : (
+            filteredVehicles.bikes?.length
+          )}
+        </Text>
       </View>
     </View>
   );

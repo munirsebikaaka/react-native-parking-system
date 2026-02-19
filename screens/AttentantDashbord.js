@@ -3,9 +3,27 @@ import GlobalStyles from "../constants/GlobalStyles";
 import { Ionicons } from "@expo/vector-icons";
 import Button from "../ui/Button";
 import { useVehicleDetailsContext } from "../context/VehicleDetailsContext";
+import { useEffect } from "react";
+import Loader from "../ui/Loader";
 
 const AttendantDashbord = ({ navigation }) => {
-  const { slotsDetails } = useVehicleDetailsContext();
+  const { slotsDetails, allVehicleData, setSlotsDetails, isFetiching } =
+    useVehicleDetailsContext();
+
+  const updateSlotStatus = () => {
+    setSlotsDetails((slots) =>
+      slots.map((slot) => {
+        const isOccupied = allVehicleData?.some(
+          (vehicle) => vehicle.slotNumber === slot.slotNumber,
+        );
+        return { ...slot, isSlotOccupied: isOccupied };
+      }),
+    );
+  };
+
+  useEffect(() => {
+    if (allVehicleData.length > 0) updateSlotStatus();
+  }, [allVehicleData]);
 
   const allSlots = slotsDetails?.length;
   const availableSlots = slotsDetails?.filter(
@@ -28,11 +46,23 @@ const AttendantDashbord = ({ navigation }) => {
         </View>
         <View style={[styles.slotsCell, styles.availableSlots]}>
           <Text style={styles.slotsDes}>Available Slots</Text>
-          <Text style={[styles.slotItem, styles.item2]}>{availableSlots}</Text>
+          <Text style={[styles.slotItem, styles.item2]}>
+            {isFetiching ? (
+              <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+            ) : (
+              availableSlots
+            )}
+          </Text>
         </View>
         <View style={styles.slotsCell}>
           <Text style={styles.slotsDes}>Occupied Slots</Text>
-          <Text style={[styles.slotItem, styles.item3]}>{occupiedSlots}</Text>
+          <Text style={[styles.slotItem, styles.item3]}>
+            {isFetiching ? (
+              <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+            ) : (
+              occupiedSlots
+            )}
+          </Text>
         </View>
       </View>
 
@@ -70,6 +100,7 @@ const styles = StyleSheet.create({
     width: "100%",
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "space-around",
     paddingVertical: 15,
     borderRadius: 8,
   },

@@ -1,38 +1,49 @@
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import GlobalStyles from "../constants/GlobalStyles";
 import { useVehicleDetailsContext } from "../context/VehicleDetailsContext";
+import Loader from "../ui/Loader";
 
 const Parking = () => {
-  const { allVehicleData } = useVehicleDetailsContext();
+  const { allVehicleData, isFetiching } = useVehicleDetailsContext();
 
   return (
-    <View style={styles.container}>
-      {allVehicleData.length === 0 ? (
-        <View style={styles.defaultMsg}>
-          <Text style={styles.defaultText}>No Parked Vehicles Yet!</Text>
+    <>
+      {isFetiching ? (
+        <View style={styles.loaderCell}>
+          <Loader size={"large"} color={GlobalStyles.colors.primary} />
         </View>
       ) : (
-        <FlatList
-          data={allVehicleData}
-          keyExtractor={(item) => item.lisencePlate}
-          renderItem={(dataItem) => {
-            return (
-              <View style={styles.listContainer}>
-                <View style={styles.listItem}>
-                  <Text style={styles.lisence}>
-                    {dataItem.item.lisencePlate}
-                  </Text>
-                  <Text style={styles.type}>{dataItem.item.vehicleType}</Text>
-                  <Text style={styles.slot}>
-                    Slot: {dataItem.item.slotNumber}
-                  </Text>
-                </View>
-              </View>
-            );
-          }}
-        />
+        <View style={styles.container}>
+          {allVehicleData.length === 0 ? (
+            <View style={styles.defaultMsg}>
+              <Text style={styles.defaultText}>No Parked Vehicles Yet!</Text>
+            </View>
+          ) : (
+            <FlatList
+              data={allVehicleData}
+              keyExtractor={(item) => item.lisencePlate}
+              renderItem={(dataItem) => {
+                return (
+                  <View style={styles.listContainer}>
+                    <View style={styles.listItem}>
+                      <Text style={styles.lisence}>
+                        {dataItem.item.lisencePlate}
+                      </Text>
+                      <Text style={styles.type}>
+                        {dataItem.item.vehicleType}
+                      </Text>
+                      <Text style={styles.slot}>
+                        Slot: {dataItem.item.slotNumber}
+                      </Text>
+                    </View>
+                  </View>
+                );
+              }}
+            />
+          )}
+        </View>
       )}
-    </View>
+    </>
   );
 };
 
@@ -81,6 +92,11 @@ const styles = StyleSheet.create({
     fontSize: 24,
     color: GlobalStyles.colors.danger,
     fontWeight: "600",
+  },
+
+  loaderCell: {
+    flex: 1,
+    justifyContent: "center",
   },
 });
 export default Parking;

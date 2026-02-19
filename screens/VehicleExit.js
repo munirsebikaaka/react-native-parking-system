@@ -7,6 +7,7 @@ import Button from "../ui/Button";
 import { Entypo } from "@expo/vector-icons";
 import GlobalStyles from "../constants/GlobalStyles";
 import ExitVehicleDetails from "../components/ExitVehicleDetails";
+import deleteVehicleFromFirebase from "../services/dataFetch";
 
 const VehicleExit = () => {
   const [lisencePlate, setLisencePlat] = useState("");
@@ -77,6 +78,8 @@ const VehicleExit = () => {
     }
 
     setLisencePlat("");
+
+    if (selectedVehicle.id) deleteVehicleFromFirebase(selectedVehicle.id);
   };
 
   return (
