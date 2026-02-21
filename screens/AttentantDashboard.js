@@ -1,14 +1,21 @@
 import { StyleSheet, Text, View } from "react-native";
 import GlobalStyles from "../constants/GlobalStyles";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import Button from "../ui/Button";
 import { useVehicleDetailsContext } from "../context/VehicleDetailsContext";
 import { useEffect } from "react";
 import Loader from "../ui/Loader";
 
-const AttendantDashbord = ({ navigation }) => {
-  const { slotsDetails, allVehicleData, setSlotsDetails, isFetiching } =
-    useVehicleDetailsContext();
+const AttendantDashboard = ({ navigation }) => {
+  const {
+    slotsDetails,
+    allVehicleData,
+    setSlotsDetails,
+    isFetching,
+    errorMessage,
+  } = useVehicleDetailsContext();
+
+  const isErrorOccurred = errorMessage.length > 0;
 
   const updateSlotStatus = () => {
     setSlotsDetails((slots) =>
@@ -47,8 +54,14 @@ const AttendantDashbord = ({ navigation }) => {
         <View style={[styles.slotsCell, styles.availableSlots]}>
           <Text style={styles.slotsDes}>Available Slots</Text>
           <Text style={[styles.slotItem, styles.item2]}>
-            {isFetiching ? (
+            {isFetching ? (
               <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+            ) : isErrorOccurred ? (
+              <MaterialIcons
+                name="error"
+                size={24}
+                color={GlobalStyles.colors.warning}
+              />
             ) : (
               availableSlots
             )}
@@ -57,8 +70,14 @@ const AttendantDashbord = ({ navigation }) => {
         <View style={styles.slotsCell}>
           <Text style={styles.slotsDes}>Occupied Slots</Text>
           <Text style={[styles.slotItem, styles.item3]}>
-            {isFetiching ? (
+            {isFetching ? (
               <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+            ) : isErrorOccurred ? (
+              <MaterialIcons
+                name="error"
+                size={24}
+                color={GlobalStyles.colors.warning}
+              />
             ) : (
               occupiedSlots
             )}
@@ -145,4 +164,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AttendantDashbord;
+export default AttendantDashboard;

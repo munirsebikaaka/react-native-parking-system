@@ -1,7 +1,7 @@
 import { StatusBar } from "expo-status-bar";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import AttendantDashbord from "./screens/AttentantDashbord";
+import AttendantDashboard from "./screens/AttentantDashboard";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Parking from "./screens/Parking";
 import Slots from "./screens/Slots";
@@ -35,7 +35,7 @@ export default function App() {
         }}>
         <bottomTabs.Screen
           name="attendantDashboard"
-          component={AttendantDashbord}
+          component={AttendantDashboard}
           options={{
             title: "Attendant Dashboard",
             tabBarLabel: "Dashboard",

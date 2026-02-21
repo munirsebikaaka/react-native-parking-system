@@ -10,7 +10,7 @@ import ExitVehicleDetails from "../components/ExitVehicleDetails";
 import deleteVehicleFromFirebase from "../services/dataFetch";
 
 const VehicleExit = () => {
-  const [lisencePlate, setLisencePlat] = useState("");
+  const [licensePlate, setLicensePlate] = useState("");
   const [error, setError] = useState("");
   const [selectedVehicleData, setSelectedVehicleData] = useState({});
   const [parkingFee, setParkingFee] = useState("");
@@ -18,13 +18,13 @@ const VehicleExit = () => {
   const { allVehicleData, setAllVehicleData, setSlotsDetails, setTotalAmount } =
     useVehicleDetailsContext();
   const onChangeInputValue = (text) => {
-    setLisencePlat(text);
+    setLicensePlate(text);
   };
 
   const updateVehicleAndSlotsData = (selectedVehicle) => {
     setAllVehicleData((vehicleData) =>
       vehicleData.filter(
-        (vehicle) => vehicle.lisencePlate !== selectedVehicle.lisencePlate,
+        (vehicle) => vehicle.licensePlate !== selectedVehicle.licensePlate,
       ),
     );
 
@@ -38,13 +38,13 @@ const VehicleExit = () => {
   };
 
   const formSubmitHandler = () => {
-    if (lisencePlate.length <= 0)
-      return setError("Please input lisence plate number");
+    if (licensePlate.length <= 0)
+      return setError("Please input license plate number");
     if (!Array.isArray(allVehicleData)) return;
     const selectedVehicle = allVehicleData.find(
-      (vehicle) => vehicle.lisencePlate === lisencePlate.trim(),
+      (vehicle) => vehicle.licensePlate === licensePlate.trim(),
     );
-    if (!selectedVehicle) return setError("Unknown lisence plate number");
+    if (!selectedVehicle) return setError("Unknown license plate number");
     setSelectedVehicleData(selectedVehicle);
 
     const vehicleType = selectedVehicle.vehicleType?.trim().toLowerCase();
@@ -77,7 +77,7 @@ const VehicleExit = () => {
       updateVehicleAndSlotsData(selectedVehicle);
     }
 
-    setLisencePlat("");
+    setLicensePlate("");
 
     if (selectedVehicle.id) deleteVehicleFromFirebase(selectedVehicle.id);
   };
@@ -87,11 +87,11 @@ const VehicleExit = () => {
       <Text style={styles.head}>Parking Check-Out Form</Text>
       <View>
         <Input
-          label={"Lisence Plate"}
+          label={"License  Plate"}
           textInputConfig={{
             placeholder: "ABC 123W",
             onChangeText: onChangeInputValue,
-            value: lisencePlate,
+            value: licensePlate,
           }}
         />
         <Text style={styles.error}>{error}</Text>
@@ -100,14 +100,14 @@ const VehicleExit = () => {
       <ExitVehicleDetails
         selectedVehicleData={selectedVehicleData}
         parkingFee={parkingFee}
-        lisencePlate={lisencePlate}
+        licensePlate={licensePlate}
       />
       <Button
         onPress={formSubmitHandler}
         backColor={GlobalStyles.colors.warning}
         IconDesc={Entypo}
         iconName={"check"}>
-        Comfirm Payments
+        Confirm Payments
       </Button>
     </View>
   );

@@ -3,9 +3,10 @@ import { useVehicleDetailsContext } from "../context/VehicleDetailsContext";
 import { useEffect, useState } from "react";
 import GlobalStyles from "../constants/GlobalStyles";
 import Loader from "../ui/Loader";
+import { MaterialIcons } from "@expo/vector-icons";
 
 const Reports = () => {
-  const { allVehicleData, totalAmount, isFetiching } =
+  const { allVehicleData, totalAmount, isFetching, errorMessage } =
     useVehicleDetailsContext();
   const [filteredVehicles, setFilteredVehicles] = useState({
     allParkedVehicle: [],
@@ -18,6 +19,8 @@ const Reports = () => {
     (initialAmount, parkAmount) => initialAmount + parkAmount,
     0,
   );
+
+  const isErrorOccurred = errorMessage.length > 0;
 
   const updateFilteredVehiclesHandler = () => {
     setFilteredVehicles((prev) => {
@@ -32,7 +35,7 @@ const Reports = () => {
         const vehicleType = vehicle.vehicleType.trim().toLowerCase();
 
         const alreadyExists = updated.allParkedVehicle.find(
-          (v) => v.lisencePlate === vehicle.lisencePlate,
+          (v) => v.licensePlate === vehicle.licensePlate,
         );
 
         if (!alreadyExists) {
@@ -63,40 +66,80 @@ const Reports = () => {
       <View style={styles.reportItem}>
         <Text style={styles.description}>Vehicles parked</Text>
         <Text style={styles.amount}>
-          {isFetiching ? (
-            <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+          {isErrorOccurred ? (
+            <MaterialIcons
+              name="error"
+              size={24}
+              color={GlobalStyles.colors.warning}
+            />
           ) : (
-            filteredVehicles.allParkedVehicle?.length
+            <>
+              {isFetching ? (
+                <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+              ) : (
+                filteredVehicles.allParkedVehicle?.length
+              )}
+            </>
           )}
         </Text>
       </View>
       <View style={styles.reportItem}>
         <Text style={styles.description}>Trucks </Text>
         <Text style={styles.amount}>
-          {isFetiching ? (
-            <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+          {isErrorOccurred ? (
+            <MaterialIcons
+              name="error"
+              size={24}
+              color={GlobalStyles.colors.warning}
+            />
           ) : (
-            filteredVehicles.trucks?.length
+            <>
+              {isFetching ? (
+                <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+              ) : (
+                filteredVehicles.trucks?.length
+              )}
+            </>
           )}
         </Text>
       </View>
       <View style={styles.reportItem}>
         <Text style={styles.description}>Cars </Text>
         <Text style={styles.amount}>
-          {isFetiching ? (
-            <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+          {isErrorOccurred ? (
+            <MaterialIcons
+              name="error"
+              size={24}
+              color={GlobalStyles.colors.warning}
+            />
           ) : (
-            filteredVehicles.cars?.length
+            <>
+              {isFetching ? (
+                <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+              ) : (
+                filteredVehicles.cars?.length
+              )}
+            </>
           )}
         </Text>
       </View>
       <View style={styles.reportItem}>
         <Text style={styles.description}>Bikes </Text>
         <Text style={styles.amount}>
-          {isFetiching ? (
-            <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+          {isErrorOccurred ? (
+            <MaterialIcons
+              name="error"
+              size={24}
+              color={GlobalStyles.colors.warning}
+            />
           ) : (
-            filteredVehicles.bikes?.length
+            <>
+              {isFetching ? (
+                <Loader size={"small"} color={GlobalStyles.colors.secondary} />
+              ) : (
+                filteredVehicles.bikes?.length
+              )}
+            </>
           )}
         </Text>
       </View>

@@ -11,13 +11,13 @@ import Loader from "../ui/Loader";
 
 const AddVehicle = () => {
   const [inputValues, setInputValues] = useState({
-    lisencePlate: "",
+    licensePlate: "",
     vehicleType: "",
     slotNumber: "",
   });
 
-  const [errorMassage, setErrorMassege] = useState("");
-  const { setAllVehicleData, slotsDetails, isFetiching } =
+  const [errorMassage, setErrorMessage] = useState("");
+  const { setAllVehicleData, slotsDetails, isFetching } =
     useVehicleDetailsContext();
 
   const occupiedSlots = slotsDetails?.filter(
@@ -34,7 +34,7 @@ const AddVehicle = () => {
   };
 
   const formSubmitHandler = () => {
-    const isLisensePlateValid = inputValues.lisencePlate.trim().length >= 3;
+    const isLicensePlateValid = inputValues.licensePlate.trim().length >= 3;
     const isVehicleTypeValid =
       inputValues.vehicleType.trim().toLowerCase() === "car" ||
       inputValues.vehicleType.trim().toLowerCase() === "truck" ||
@@ -47,23 +47,23 @@ const AddVehicle = () => {
       .filter((slots) => slots.isSlotOccupied === true)
       ?.some((slot) => slot.slotNumber == inputValues.slotNumber);
 
-    if (!isLisensePlateValid) {
-      setErrorMassege("Lisence Plate is not valid!");
+    if (!isLicensePlateValid) {
+      setErrorMessage("License Plate is not valid!");
       return;
     } else if (!isVehicleTypeValid) {
-      setErrorMassege("Supported vehicles are Trucks, Cars and Bikes!");
+      setErrorMessage("Supported vehicles are Trucks, Cars and Bikes!");
       return;
     } else if (!isSlotNumValueValid) {
-      setErrorMassege("Slots number must be between 1 - 50!");
+      setErrorMessage("Slots number must be between 1 - 50!");
       return;
     } else if (isSlotNumValueTaken) {
-      setErrorMassege(
-        "The choosen slot is being taken please choose another one!",
+      setErrorMessage(
+        "The chosen slot is being taken please choose another one!",
       );
       return;
     }
     const vehicleDetails = {
-      lisencePlate: inputValues.lisencePlate,
+      licensePlate: inputValues.licensePlate,
       vehicleType: inputValues.vehicleType,
       slotNumber: slotNum,
       parkingDate: new Date(),
@@ -75,18 +75,18 @@ const AddVehicle = () => {
     setInputValues((inputValues) => {
       return {
         ...inputValues,
-        lisencePlate: "",
+        licensePlate: "",
         vehicleType: "",
         slotNumber: "",
       };
     });
-    setErrorMassege("");
+    setErrorMessage("");
   };
   return (
     <View style={styles.formContainer}>
       <View>
         <Text style={styles.head}>Occupied Slots</Text>
-        {isFetiching ? (
+        {isFetching ? (
           <Loader size={"small"} color={GlobalStyles.colors.danger} />
         ) : (
           <ShowOccupiedSlots occupiedSlots={occupiedSlots} />
@@ -94,11 +94,11 @@ const AddVehicle = () => {
       </View>
       <View>
         <Input
-          label={"Lisence Plate"}
+          label={"License Plate"}
           textInputConfig={{
             placeholder: "ABC 123",
-            onChangeText: onChangeTextHandler.bind(this, "lisencePlate"),
-            value: inputValues.lisencePlate,
+            onChangeText: onChangeTextHandler.bind(this, "licensePlate"),
+            value: inputValues.licensePlate,
           }}
         />
         <View style={styles.middleInput}>

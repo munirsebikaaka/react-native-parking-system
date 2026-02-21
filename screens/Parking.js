@@ -4,44 +4,57 @@ import { useVehicleDetailsContext } from "../context/VehicleDetailsContext";
 import Loader from "../ui/Loader";
 
 const Parking = () => {
-  const { allVehicleData, isFetiching } = useVehicleDetailsContext();
+  const { allVehicleData, isFetching, errorMessage } =
+    useVehicleDetailsContext();
+
+  const isErrorOccurred = errorMessage.length > 0;
 
   return (
     <>
-      {isFetiching ? (
-        <View style={styles.loaderCell}>
-          <Loader size={"large"} color={GlobalStyles.colors.primary} />
+      {isErrorOccurred ? (
+        <View style={styles.defaultMsg}>
+          <Text style={styles.defaultText}>{errorMessage}</Text>
         </View>
       ) : (
-        <View style={styles.container}>
-          {allVehicleData.length === 0 ? (
-            <View style={styles.defaultMsg}>
-              <Text style={styles.defaultText}>No Parked Vehicles Yet!</Text>
+        <>
+          {isFetching ? (
+            <View style={styles.loaderCell}>
+              <Loader size={"large"} color={GlobalStyles.colors.primary} />
             </View>
           ) : (
-            <FlatList
-              data={allVehicleData}
-              keyExtractor={(item) => item.lisencePlate}
-              renderItem={(dataItem) => {
-                return (
-                  <View style={styles.listContainer}>
-                    <View style={styles.listItem}>
-                      <Text style={styles.lisence}>
-                        {dataItem.item.lisencePlate}
-                      </Text>
-                      <Text style={styles.type}>
-                        {dataItem.item.vehicleType}
-                      </Text>
-                      <Text style={styles.slot}>
-                        Slot: {dataItem.item.slotNumber}
-                      </Text>
-                    </View>
-                  </View>
-                );
-              }}
-            />
+            <View style={styles.container}>
+              {allVehicleData.length === 0 ? (
+                <View style={styles.defaultMsg}>
+                  <Text style={styles.defaultText}>
+                    No Parked Vehicles Yet!
+                  </Text>
+                </View>
+              ) : (
+                <FlatList
+                  data={allVehicleData}
+                  keyExtractor={(item) => item.licensePlate}
+                  renderItem={(dataItem) => {
+                    return (
+                      <View style={styles.listContainer}>
+                        <View style={styles.listItem}>
+                          <Text style={styles.lisence}>
+                            {dataItem.item.licensePlate}
+                          </Text>
+                          <Text style={styles.type}>
+                            {dataItem.item.vehicleType}
+                          </Text>
+                          <Text style={styles.slot}>
+                            Slot: {dataItem.item.slotNumber}
+                          </Text>
+                        </View>
+                      </View>
+                    );
+                  }}
+                />
+              )}
+            </View>
           )}
-        </View>
+        </>
       )}
     </>
   );

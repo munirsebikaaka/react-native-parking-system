@@ -6,21 +6,28 @@ const FETCHING_DATA_URL =
 export const postVehicleData = (data) => {
   axios.post(`${FETCHING_DATA_URL}data.json`, data);
 };
-export async function fetchVehicleData() {
-  const response = await axios.get(`${FETCHING_DATA_URL}data.json`);
-  const vehicleData = [];
-  for (const key in response.data) {
-    const vehicle = {
-      id: key,
-      lisencePlate: response.data[key].lisencePlate,
-      parkingDate: response.data[key].parkingDate,
-      vehicleType: response.data[key].vehicleType,
-      slotNumber: response.data[key].slotNumber,
-    };
-    vehicleData.push(vehicle);
-  }
+export async function fetchVehicleData(setErrorMessage) {
+  setErrorMessage("");
+  try {
+    const response = await axios.get(`${FETCHING_DATA_URL}data.json`);
 
-  return vehicleData;
+    const data = response.data || {};
+    const vehicleData = [];
+    for (const key in data) {
+      const vehicle = {
+        id: key,
+        licensePlate: data[key].licensePlate,
+        parkingDate: data[key].parkingDate,
+        vehicleType: data[key].vehicleType,
+        slotNumber: data[key].slotNumber,
+      };
+      vehicleData.push(vehicle);
+    }
+    return vehicleData;
+  } catch (error) {
+    setErrorMessage(`Unable to connect! ${error.message}`);
+    return [];
+  }
 }
 
 export default function deleteVehicleFromFirebase(id) {
