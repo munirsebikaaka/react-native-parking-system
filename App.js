@@ -98,6 +98,7 @@ export default function App() {
             ),
           }}
         />
+
         <bottomTabs.Screen
           name="reports"
           component={Reports}
