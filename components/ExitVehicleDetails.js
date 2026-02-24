@@ -36,7 +36,7 @@ const ExitVehicleDetails = ({ selectedVehicleData, parkingFee }) => {
                 color={GlobalStyles.colors.primary}
               />
             )}
-            <Text style={styles.item}>{selectedVehicleData.lisencePlate}</Text>
+            <Text style={styles.item}>{selectedVehicleData.licensePlate}</Text>
           </View>
 
           <View style={styles.vehicleItem}>
