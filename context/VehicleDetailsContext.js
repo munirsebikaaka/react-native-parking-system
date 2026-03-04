@@ -1,12 +1,37 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import { fetchVehicleData } from "../services/dataFetch";
 
-const VehicleDetailesContext = createContext();
-export const useVehicleDetailsContext = () =>
-  useContext(VehicleDetailesContext);
+const VehicleDetailsContext = createContext();
+export const useVehicleDetailsContext = () => useContext(VehicleDetailsContext);
 const VehicleContextProvider = ({ children }) => {
   const [allVehicleData, setAllVehicleData] = useState([]);
   const [slotsDetails, setSlotsDetails] = useState([]);
   const [totalAmount, setTotalAmount] = useState([]);
+  const [isFetching, setIsFetching] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    async function getVehicleData() {
+      setIsFetching(true);
+      setErrorMessage("");
+      try {
+        const data = await fetchVehicleData(setErrorMessage);
+        setAllVehicleData((prev) => {
+          const newVehicles = data?.filter(
+            (el) =>
+              !prev.some((vehicle) => vehicle.licensePlate === el.licensePlate),
+          );
+          return [...prev, ...newVehicles];
+        });
+      } catch (error) {
+        setErrorMessage("Something went wrong! Please contact support.");
+      } finally {
+        setIsFetching(false);
+      }
+    }
+
+    getVehicleData();
+  }, []);
 
   const allSlots = 50;
   useEffect(() => {
@@ -18,7 +43,7 @@ const VehicleContextProvider = ({ children }) => {
   }, []);
 
   return (
-    <VehicleDetailesContext.Provider
+    <VehicleDetailsContext.Provider
       value={{
         allVehicleData,
         setAllVehicleData,
@@ -26,9 +51,12 @@ const VehicleContextProvider = ({ children }) => {
         setSlotsDetails,
         totalAmount,
         setTotalAmount,
+        isFetching,
+        setIsFetching,
+        errorMessage,
       }}>
       {children}
-    </VehicleDetailesContext.Provider>
+    </VehicleDetailsContext.Provider>
   );
 };
 
