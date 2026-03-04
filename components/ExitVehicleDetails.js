@@ -4,10 +4,14 @@ import GlobalStyles from "../constants/GlobalStyles";
 
 const ExitVehicleDetails = ({ selectedVehicleData, parkingFee }) => {
   const vehicleType = selectedVehicleData?.vehicleType?.toLowerCase();
+
   const EntryTime = `${new Date(selectedVehicleData.parkingDate).getHours()}:${new Date(selectedVehicleData.parkingDate).getMinutes()}`;
+
   const hoursSpent = `${Math.ceil(
     (new Date() - new Date(selectedVehicleData.parkingDate)) / (1000 * 60 * 60),
   )}`;
+
+  const daysSpent = hoursSpent / 24;
   const isSelectedDetailsAvailable =
     vehicleType?.length > 0 && parkingFee?.length > 0;
   return (
@@ -46,7 +50,11 @@ const ExitVehicleDetails = ({ selectedVehicleData, parkingFee }) => {
 
           <View style={styles.vehicleItem}>
             <Text style={styles.description}>Duration:</Text>
-            <Text style={styles.item}>{hoursSpent} Hours</Text>
+            {hoursSpent >= 24 ? (
+              <Text style={styles.item}>{daysSpent.toFixed(0)} days</Text>
+            ) : (
+              <Text style={styles.item}>{hoursSpent} hours</Text>
+            )}
           </View>
           <View style={styles.vehicleItem}>
             <Text style={styles.description}>Parking Fee:</Text>

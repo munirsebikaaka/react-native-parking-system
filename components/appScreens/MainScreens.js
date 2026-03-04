@@ -7,7 +7,6 @@ import BottomPages from "./BottomScreens";
 
 const MainNavigation = () => {
   const Stack = createNativeStackNavigator();
-
   return (
     <NavigationContainer>
       <Stack.Navigator
@@ -32,7 +31,7 @@ const MainNavigation = () => {
           name="vehicleExit"
           component={VehicleExit}
           options={{
-            title: " Vehicle Exit Page",
+            title: "Vehicle Exit Page",
           }}
         />
       </Stack.Navigator>
